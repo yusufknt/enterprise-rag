@@ -1,0 +1,15 @@
+# Demo principals for the API. Keys are stored as SHA-256 hashes; the plain demo keys are in README.
+# In production this mapping would come from the identity provider (OIDC groups claim).
+users:
+  - user_id: alice
+    groups: [engineering]
+    key_sha256: f80024220afd493b4d9592af870de7afe98061992d28fdb75480c9b717783fa2   # demo-key-alice
+  - user_id: bob
+    groups: [security]
+    key_sha256: 586e2671e66b0c67ca4a057786411bcdd3d1c2904f041f6b78a754835a5bbcfe   # demo-key-bob
+  - user_id: carol
+    groups: [compliance, security]
+    key_sha256: 0e4c745d19d7e6ffd0d8520c90a9bd4fe3d51ddaec1a624fd3ed8dd9059251c9   # demo-key-carol
+  - user_id: dana
+    groups: [engineering, network, security, compliance]
+    key_sha256: 4eab83f2c389479330bb0512c32ce9e5d4e74872e11c1adfdcc4d4a66205496d   # demo-key-dana

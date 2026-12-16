@@ -1,0 +1,7 @@
+# LLM list prices (standard pay-as-you-go, Vertex AI global endpoint, text, <=200K context), USD per 1M tokens.
+# Output price includes thinking tokens. Source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+version: "2026-12-15"
+per_tokens: 1000000
+prices:
+  gemini-3.5-flash-lite: { input: "0.30", output: "2.50" }
+  gemini-3.8-flash: { input: "0.75", output: "3.75" }

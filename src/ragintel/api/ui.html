@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enterprise RAG Intelligence</title>
+<style>
+  :root { --fg:#1d232b; --muted:#5d6876; --line:#e3e7ec; --bg:#f7f8fa; --accent:#2457d6; --warn:#a15c00; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width: 860px; margin: 40px auto; padding: 0 20px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  form { display:flex; gap:8px; flex-wrap:wrap; }
+  input[type=text] { flex:1 1 420px; padding:11px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
+  select, button { padding:10px 12px; border-radius:8px; border:1px solid var(--line); font:inherit; background:#fff; }
+  button { background:var(--accent); color:#fff; border-color:var(--accent); cursor:pointer; }
+  button:disabled { opacity:.6; cursor:wait; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-top:20px; }
+  .answer { white-space:pre-wrap; font-size:16px; }
+  .abstain { color:var(--warn); }
+  .meta { color:var(--muted); font-size:13px; margin-top:10px; }
+  ol { padding-left: 22px; margin: 8px 0 0; }
+  li { margin: 10px 0; }
+  li a { color: var(--accent); text-decoration:none; font-weight:600; }
+  .snip { color: var(--muted); font-size: 13px; }
+  .groups { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  code { background:#eef1f5; padding:1px 5px; border-radius:4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Enterprise RAG Intelligence</h1>
+  <p class="sub">Cited answers over 1,000+ real documents (Python docs, IETF RFCs, NIST SP 800, FedRAMP), filtered by who is asking.</p>
+  <form id="f">
+    <input id="q" type="text" placeholder="e.g. What does the max-age cache directive mean?" required minlength="3">
+    <select id="user" title="Demo user (API key)">
+      <option value="dana">dana · all groups</option>
+      <option value="alice">alice · engineering</option>
+      <option value="bob">bob · security</option>
+      <option value="carol">carol · compliance, security</option>
+    </select>
+    <button id="go">Ask</button>
+  </form>
+  <div class="groups" id="groups"></div>
+  <div id="out"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const key = () => "demo-key-" + $("user").value;
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+async function showGroups() {
+  const r = await fetch("/v1/me", { headers: { Authorization: "Bearer " + key() } });
+  if (r.ok) { const me = await r.json(); $("groups").textContent = "Signed in as " + me.user_id + " — can read: " + me.groups.join(", "); }
+}
+$("user").addEventListener("change", showGroups);
+showGroups();
+
+$("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("go").disabled = true;
+  $("out").innerHTML = '<div class="card meta">Searching…</div>';
+  try {
+    const r = await fetch("/v1/query", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + key() },
+      body: JSON.stringify({ question: $("q").value }),
+    });
+    const a = await r.json();
+    if (!r.ok) throw new Error(a.detail || r.statusText);
+    const cites = a.citations.map((c) => {
+      const page = c.page_start ? ` · p. ${c.page_start}${c.page_end && c.page_end !== c.page_start ? "–" + c.page_end : ""}` : "";
+      return `<li><a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">[${c.n}] ${esc(c.title)}</a>` +
+             `<div class="snip">${esc(c.section)}${page}</div><div class="snip">${esc(c.snippet)}</div></li>`;
+    }).join("");
+    const t = a.timings_ms || {};
+    $("out").innerHTML =
+      `<div class="card"><div class="answer ${a.abstained ? "abstain" : ""}">${esc(a.answer)}</div>` +
+      (cites ? `<ol>${cites}</ol>` : "") +
+      `<div class="meta">${a.abstained ? "Abstained (" + esc(a.abstain_reason) + ") · " : ""}` +
+      `${Math.round(t.total || 0)} ms total · retrieval ${Math.round(t.retrieval_total || 0)} ms · ` +
+      `LLM ${Math.round(t.llm || 0)} ms · $${Number(a.cost_usd).toFixed(5)}` +
+      (a.guard_events.length ? ` · guard: <code>${esc(a.guard_events.join(", "))}</code>` : "") + `</div></div>`;
+  } catch (err) {
+    $("out").innerHTML = `<div class="card abstain">Error: ${esc(err.message)}</div>`;
+  } finally {
+    $("go").disabled = false;
+  }
+});
+</script>
+</body>
+</html>

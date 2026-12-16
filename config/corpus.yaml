@@ -1,0 +1,55 @@
+# Real, public documents that stand in for an enterprise knowledge base.
+# `acl` lists the groups allowed to read a source; access is enforced inside retrieval (ADR-0004).
+# `ragintel corpus fetch` downloads everything below into data/raw/ and writes data/raw/manifest.json
+# with a SHA-256 per file, so a run can be reproduced byte-for-byte.
+version: 1
+
+sources:
+  - id: python-docs
+    title: Python 3.15 documentation
+    format: html
+    license: PSF-2.0 (docs content); https://docs.python.org/3/license.html
+    acl: [engineering]
+    public_base: https://docs.python.org/3.15/
+    title_prefix: Python docs
+    zip:
+      url: https://docs.python.org/3/archives/python-3.15-docs-html.zip
+      include: ["**/*.html"]
+      # Generated indexes and navigation pages carry no prose.
+      exclude: ["**/genindex*.html", "**/py-modindex.html", "**/search.html", "**/contents.html",
+                "**/_static/**", "**/_sources/**", "**/download.html", "**/copyright.html",
+                "**/bugs.html", "**/about.html", "**/index.html"]
+
+  - id: ietf-rfc
+    title: IETF RFCs 9000-9499
+    format: html
+    license: IETF Trust Legal Provisions (BCP 78); https://trustee.ietf.org/license-info
+    acl: [engineering, network]
+    rfc_range: { first: 9000, last: 9499 }
+
+  - id: nist-sp800
+    title: NIST Special Publications, 800 series
+    format: pdf
+    license: Public domain (US Government work)
+    acl: [security]
+    title_prefix: NIST SP {stem}
+    url_template: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.{id}.pdf
+    ids: [800-12r1, 800-37r2, 800-40r4, 800-46r2, 800-50r1, 800-53r5, 800-53Ar5, 800-53B, 800-55v1,
+          800-61r3, 800-63-4, 800-77r1, 800-81r3, 800-82r3, 800-88r1, 800-124r2, 800-128, 800-150,
+          800-160v1r1, 800-161r1, 800-162, 800-163r1, 800-167, 800-171r3, 800-172, 800-181r1, 800-184,
+          800-188, 800-190, 800-192, 800-201, 800-204, 800-207, 800-209, 800-210, 800-213, 800-215,
+          800-216, 800-218, 800-220, 800-221, 800-223, 800-227]
+
+  - id: fedramp
+    title: FedRAMP Rev. 5 templates
+    format: docx
+    license: Public domain (US Government work)
+    acl: [compliance, security]
+    urls:
+      - https://www.fedramp.gov/resources/templates/FedRAMP-Security-Assessment-Plan-(SAP)-Template.docx
+      - https://www.fedramp.gov/resources/templates/FedRAMP-High-Moderate-Low-LI-SaaS-Baseline-System-Security-Plan-(SSP).docx
+      - https://www.fedramp.gov/resources/templates/FedRAMP-Agency-Authorization-In-Process-Request-Template.docx
+      - https://www.fedramp.gov/resources/templates/SSP-Appendix-A-Low-FedRAMP-Security-Controls.docx
+      - https://www.fedramp.gov/resources/templates/SSP-Appendix-A-Moderate-FedRAMP-Security-Controls.docx
+      - https://www.fedramp.gov/resources/templates/SSP-Appendix-A-High-FedRAMP-Security-Controls.docx
+      - https://www.fedramp.gov/resources/templates/SSP-Appendix-A-LI-SaaS-FedRAMP-Security-Controls.docx
