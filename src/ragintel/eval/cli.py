@@ -46,6 +46,7 @@ EVAL_USER: Final = Principal(
     user_id="eval", groups=frozenset({"engineering", "network", "security", "compliance"})
 )
 ALT_RERANKER: Final = "Xenova/ms-marco-MiniLM-L-6-v2"
+MAX_JUDGE_FAILURE_RATE: Final = 0.02
 
 
 def _paths(s: Settings) -> dict[str, Path]:
@@ -166,6 +167,10 @@ def qrels() -> None:
     pools = {q.qid: pool(loaded, q.qid) for q in drafts}
     llm = _cached_llm(c)
     judged, failed = asyncio.run(judge_pools(llm, c.store, drafts, pools, c.models.llm.judge.model))
+    graded = sum(1 for r in judged if r.by != "construction")
+    if failed > MAX_JUDGE_FAILURE_RATE * max(1, failed + graded):
+        typer.echo(f"judge failed on {failed} of {failed + graded} passages; nothing written", err=True)
+        raise typer.Exit(1)
     by_q = qrels_by_qid(judged)
 
     kept: list[EvalQuestion] = []
