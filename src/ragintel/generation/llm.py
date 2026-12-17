@@ -55,10 +55,10 @@ class LLM(Protocol):
 
 
 class GeminiLLM:
-    def __init__(self, api_key: str) -> None:
+    def __init__(self, api_key: str, *, vertexai: bool = False) -> None:
         from google import genai  # noqa: PLC0415 - imported only when the live provider is selected
 
-        self._client = genai.Client(vertexai=True, api_key=api_key)
+        self._client = genai.Client(vertexai=vertexai, api_key=api_key)
 
     async def generate(self, request: LLMRequest) -> LLMResponse:
         from google.genai import errors, types  # noqa: PLC0415

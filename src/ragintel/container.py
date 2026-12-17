@@ -74,10 +74,13 @@ class Container:
     def llm(self) -> LLM:
         if self.settings.llm_provider is LLMProvider.FAKE:
             return FakeLLM()
-        key = self.settings.vertex_api_key
-        if key is None:
-            raise RuntimeError("LLM_PROVIDER=gemini needs VERTEX_API_KEY in the environment (.env)")
-        return GeminiLLM(key.get_secret_value())
+        if (key := self.settings.gemini_api_key) is not None:
+            return GeminiLLM(key.get_secret_value())
+        if (key := self.settings.vertex_api_key) is not None:
+            return GeminiLLM(key.get_secret_value(), vertexai=True)
+        raise RuntimeError(
+            "LLM_PROVIDER=gemini needs GEMINI_API_KEY or VERTEX_API_KEY in the environment (.env)"
+        )
 
     def answerer(self, retrieval: RetrievalConfig | None = None, **overrides: object) -> Answerer:
         d = self.retrieval_defaults

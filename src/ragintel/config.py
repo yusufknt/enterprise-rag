@@ -23,7 +23,8 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     llm_provider: LLMProvider = LLMProvider.FAKE
-    vertex_api_key: SecretStr | None = None
+    gemini_api_key: SecretStr | None = None  # Google AI Studio key (Gemini Developer API)
+    vertex_api_key: SecretStr | None = None  # Vertex AI express-mode key
     config_dir: Path = ROOT / "config"
     data_dir: Path = ROOT / "data"
     eval_dir: Path = ROOT / "eval"
