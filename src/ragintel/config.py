@@ -25,6 +25,9 @@ class Settings(BaseSettings):
     llm_provider: LLMProvider = LLMProvider.FAKE
     gemini_api_key: SecretStr | None = None  # Google AI Studio key (Gemini Developer API)
     vertex_api_key: SecretStr | None = None  # Vertex AI express-mode key
+    # ...or Vertex AI with Application Default Credentials (`gcloud auth application-default login`)
+    google_cloud_project: str | None = None
+    google_cloud_location: str = "global"
     config_dir: Path = ROOT / "config"
     data_dir: Path = ROOT / "data"
     eval_dir: Path = ROOT / "eval"
@@ -68,6 +71,7 @@ class RateLimitSpec(_Frozen):
 class LLMRoles(_Frozen):
     generator: LLMRole
     judge: LLMRole
+    question_writer: LLMRole  # drafts and critic-checks the test set (`ragintel eval generate`)
     rate_limits: dict[str, RateLimitSpec] = Field(default_factory=dict)
 
 

@@ -79,8 +79,11 @@ class Container:
             return GeminiLLM(key.get_secret_value(), limits=limits)
         if (key := self.settings.vertex_api_key) is not None:
             return GeminiLLM(key.get_secret_value(), vertexai=True)
+        if (project := self.settings.google_cloud_project) is not None:
+            return GeminiLLM(project=project, location=self.settings.google_cloud_location)
         raise RuntimeError(
-            "LLM_PROVIDER=gemini needs GEMINI_API_KEY or VERTEX_API_KEY in the environment (.env)"
+            "LLM_PROVIDER=gemini needs GEMINI_API_KEY, VERTEX_API_KEY or GOOGLE_CLOUD_PROJECT (with ADC)"
+            " in the environment (.env)"
         )
 
     def answerer(self, retrieval: RetrievalConfig | None = None, **overrides: object) -> Answerer:

@@ -105,7 +105,7 @@ def generate(seed: int = SEED) -> None:
     _log_setup()
     c = Container(index_name="structure")
     llm = _cached_llm(c)
-    model = c.models.llm.judge.model
+    model = c.models.llm.question_writer.model
     chunks = sample_chunks(c.store, QUOTAS, seed)
     log.info("sampled %d candidate chunks", len(chunks))
     answerable, stats = asyncio.run(generate_answerable(llm, chunks, QUOTAS, model, seed))

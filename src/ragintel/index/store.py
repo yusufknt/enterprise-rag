@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import threading
 from collections.abc import Iterable, Sequence
 from pathlib import Path
 from typing import Final
@@ -101,14 +102,20 @@ class IndexWriter:
 
 
 class IndexStore:
-    """Read-only access to a built index."""
+    """Read-only access to a built index.
+
+    Retrieval runs in worker threads (API thread pool, eval answerers). One sqlite3 connection shared by
+    threads interleaves cursors and returns rows from another query, so each thread gets its own
+    read-only connection.
+    """
 
     def __init__(self, directory: Path) -> None:
         db_path = directory / DB_NAME
         if not db_path.exists():
             raise FileNotFoundError(f"no index at {directory}; run `ragintel ingest` first")
         self.directory = directory
-        self._db = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, check_same_thread=False)
+        self._uri = f"file:{db_path}?mode=ro"
+        self._local = threading.local()
         self.n_chunks: int = self._db.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
         self._mask_cache: dict[frozenset[str], npt.NDArray[np.bool_]] = {}
         self._doc_acl: dict[str, tuple[str, ...]] = {}
@@ -117,6 +124,14 @@ class IndexStore:
         quarantined = self._db.execute("SELECT row FROM chunks WHERE quarantined = 1").fetchall()
         self._quarantine = np.zeros(self.n_chunks, dtype=bool)
         self._quarantine[[r for (r,) in quarantined]] = True
+
+    @property
+    def _db(self) -> sqlite3.Connection:
+        conn: sqlite3.Connection | None = getattr(self._local, "conn", None)
+        if conn is None:
+            conn = sqlite3.connect(self._uri, uri=True)
+            self._local.conn = conn
+        return conn
 
     def meta(self) -> dict[str, str]:
         return dict(self._db.execute("SELECT key, value FROM meta"))

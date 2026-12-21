@@ -1,21 +1,21 @@
 {
  "answerable": {
-  "sampled": 748,
-  "unsuitable": 25,
-  "ungrounded": 1,
-  "banned_phrase": 14,
+  "sampled": 740,
+  "unsuitable": 33,
+  "ungrounded": 2,
+  "banned_phrase": 18,
   "bad_length": 0,
-  "duplicate": 3,
+  "duplicate": 2,
   "critic_rejected": 0,
   "llm_errors": 0,
   "kept": 415
  },
- "unanswerable_drafted": 94,
+ "unanswerable_drafted": 96,
  "llm": {
   "gemini-3.8-flash": {
-   "calls": 1552,
-   "input_tokens": 991323,
-   "output_tokens": 284603
+   "calls": 1523,
+   "input_tokens": 977408,
+   "output_tokens": 275884
   }
  }
 }

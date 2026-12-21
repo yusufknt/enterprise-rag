@@ -95,11 +95,23 @@ class LLM(Protocol):
 
 class GeminiLLM:
     def __init__(
-        self, api_key: str, *, vertexai: bool = False, limits: Mapping[str, RateLimit] | None = None
+        self,
+        api_key: str | None = None,
+        *,
+        vertexai: bool = False,
+        project: str | None = None,
+        location: str = "global",
+        limits: Mapping[str, RateLimit] | None = None,
     ) -> None:
+        """An API key (AI Studio, or Vertex express with ``vertexai=True``), or a Vertex project with ADC."""
         from google import genai  # noqa: PLC0415 - imported only when the live provider is selected
 
-        self._client = genai.Client(vertexai=vertexai, api_key=api_key)
+        if project is not None:
+            self._client = genai.Client(vertexai=True, project=project, location=location)
+        elif api_key is not None:
+            self._client = genai.Client(vertexai=vertexai, api_key=api_key)
+        else:
+            raise ValueError("GeminiLLM needs an api_key or a Vertex project")
         self._windows = {model: _Window(limit) for model, limit in (limits or {}).items()}
 
     async def generate(self, request: LLMRequest) -> LLMResponse:

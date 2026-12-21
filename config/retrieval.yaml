@@ -5,4 +5,4 @@ rrf_k: 60               # reciprocal rank fusion constant (Cormack et al., 2009)
 rerank_depth: 30        # fused candidates scored by the cross-encoder
 context_k: 6            # chunks placed in the LLM prompt
 # Abstain without calling the LLM when the best cross-encoder score is below this (tuned on dev).
-min_rerank_score: -4.0
+min_rerank_score: 4.1

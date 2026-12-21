@@ -1,7 +1,8 @@
 """Relevance judgments by pooling (TREC style) and LLM grading.
 
 For every question the top ``POOL_DEPTH`` results of every retrieval system are pooled; each pooled
-passage is graded 0/1/2 by the judge model, a few passages per call. The chunk a question was written
+passage is graded 0/1/2 by the judge model, a few passages per call; a batch the judge fails is split
+in half and re-judged, down to single passages. The chunk a question was written
 from is grade 2 by construction. Passages outside the pool count as non-relevant; the pool depth is
 stated in the report. Pooling over all compared systems avoids crediting only the system that built the
 labels. Unanswerable questions are graded the same way and *dropped* if any pooled passage answers them.
@@ -98,15 +99,20 @@ async def judge_pools(
         try:
             out = (await llm.generate(req)).parsed
         except LLMError:
+            out = None
+        if isinstance(out, Grades):
+            by_id = {g.id: g.grade for g in out.grades}
+            if set(by_id) == set(range(1, len(batch) + 1)):
+                return [
+                    Qrel(qid=q.qid, chunk_id=p.chunk.chunk_id, grade=by_id[i], by=model)
+                    for i, p in enumerate(batch, start=1)
+                ]
+        # An invalid reply or a skipped id: judge each half on its own, down to single passages.
+        if len(batch) == 1:
             return None
-        assert isinstance(out, Grades)
-        by_id = {g.id: g.grade for g in out.grades}
-        if set(by_id) != set(range(1, len(batch) + 1)):
-            return None
-        return [
-            Qrel(qid=q.qid, chunk_id=p.chunk.chunk_id, grade=by_id[i], by=model)
-            for i, p in enumerate(batch, start=1)
-        ]
+        half = len(batch) // 2
+        left, right = await one(q, batch[:half]), await one(q, batch[half:])
+        return None if left is None or right is None else left + right
 
     results = await bounded_gather([partial(one, q, b) for q, b in jobs], CONCURRENCY, "judge")
     qrels: list[Qrel] = []

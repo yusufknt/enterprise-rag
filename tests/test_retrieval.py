@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import sqlite3
+from concurrent.futures import ThreadPoolExecutor
 
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
@@ -108,3 +109,13 @@ def test_fts_query_strips_syntax() -> None:
         == '"title" OR "secret" OR "unbalanced" OR "near" OR "b"'
     )
     assert fts_query("the of and") is None
+
+
+def test_concurrent_bm25_searches_return_their_own_rows(store: IndexStore) -> None:
+    """Threads share the store (API thread pool, eval answerers); a shared connection mixed up cursors."""
+    groups = frozenset(ALL_GROUPS)
+    queries = [fts_query(q) for q in ("max-age freshness", "ACL engineering", "cache directive", "response")]
+    expected = {q: store.bm25(q, groups, 20, False) for q in queries if q}
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        got = list(pool.map(lambda q: (q, store.bm25(q, groups, 20, False)), list(expected) * 50))
+    assert all(rows == expected[q] for q, rows in got)
