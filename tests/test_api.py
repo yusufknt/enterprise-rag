@@ -7,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from ragintel.api.app import create_app
-from ragintel.config import Settings
+from ragintel.config import RetrievalDefaults, Settings
 from ragintel.container import Container
 from ragintel.generation.answerer import LLMAnswer
 from ragintel.generation.llm import LLM, FakeLLM
@@ -17,6 +17,7 @@ from ragintel.retrieval.pipeline import Retriever
 from ragintel.retrieval.rerank import OverlapReranker
 
 ROOT = Path(__file__).resolve().parents[1]
+OVERLAP_MIN_SCORE = 0.0
 
 
 class TestContainer(Container):
@@ -29,6 +30,11 @@ class TestContainer(Container):
     @cached_property
     def store(self) -> IndexStore:
         return self._store
+
+    @cached_property
+    def retrieval_defaults(self) -> RetrievalDefaults:
+        # The tuned threshold is on the cross-encoder's scale; OverlapReranker scores lie in [0, 1].
+        return super().retrieval_defaults.model_copy(update={"min_rerank_score": OVERLAP_MIN_SCORE})
 
     @cached_property
     def embedder(self) -> Embedder:
