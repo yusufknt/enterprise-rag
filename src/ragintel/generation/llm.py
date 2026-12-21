@@ -1,23 +1,62 @@
-"""LLM port, the Gemini (Vertex AI) adapter, and a scriptable fake for tests.
+"""LLM port, the Gemini adapter (AI Studio or Vertex AI), and a scriptable fake for tests.
 
 Structured output is requested with a JSON schema derived from a Pydantic model and then validated
 against that same model (``extra="forbid"``): a malformed or unexpected reply is an ``LLMError``,
-never a half-parsed answer. Transient failures (429/5xx/timeouts) are retried with backoff.
+never a half-parsed answer. Transient failures (429/5xx/timeouts) are retried with backoff, and an
+optional per-model client-side limiter keeps a run under free-tier RPM/TPM quotas instead of
+burning retries on 429s.
 """
 
 from __future__ import annotations
 
 import asyncio
+import re
 import time
-from collections.abc import Callable
+from collections import deque
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import Final, Protocol
 
 from pydantic import BaseModel, ValidationError
 
 RETRYABLE: Final = frozenset({408, 429, 500, 502, 503, 504})
-MAX_ATTEMPTS: Final = 5
-TIMEOUT_S: Final = 60.0
+MAX_ATTEMPTS: Final = 6
+TIMEOUT_S: Final = 180.0
+CHARS_PER_TOKEN: Final = 4  # conservative estimate for the limiter, before the real count is known
+_FENCE = re.compile(r"^\s*```(?:json)?\s*|\s*```\s*$")
+
+
+def extract_json(text: str) -> str:
+    """Strip Markdown code fences some models (Gemma) wrap around JSON despite a JSON mime type."""
+    return _FENCE.sub("", text).strip()
+
+
+@dataclass(frozen=True)
+class RateLimit:
+    rpm: int
+    tpm: int  # input tokens per minute
+
+
+class _Window:
+    """Sliding one-minute window over requests and estimated input tokens, for one model."""
+
+    def __init__(self, limit: RateLimit) -> None:
+        self._limit = limit
+        self._events: deque[tuple[float, int]] = deque()
+        self._lock = asyncio.Lock()
+
+    async def acquire(self, tokens: int) -> None:
+        tokens = min(tokens, self._limit.tpm)
+        async with self._lock:
+            while True:
+                now = time.monotonic()
+                while self._events and now - self._events[0][0] >= 60.0:
+                    self._events.popleft()
+                used = sum(t for _, t in self._events)
+                if len(self._events) < self._limit.rpm and used + tokens <= self._limit.tpm:
+                    self._events.append((now, tokens))
+                    return
+                await asyncio.sleep(max(0.05, 60.0 - (now - self._events[0][0])))
 
 
 class LLMError(RuntimeError):
@@ -55,10 +94,13 @@ class LLM(Protocol):
 
 
 class GeminiLLM:
-    def __init__(self, api_key: str, *, vertexai: bool = False) -> None:
+    def __init__(
+        self, api_key: str, *, vertexai: bool = False, limits: Mapping[str, RateLimit] | None = None
+    ) -> None:
         from google import genai  # noqa: PLC0415 - imported only when the live provider is selected
 
         self._client = genai.Client(vertexai=vertexai, api_key=api_key)
+        self._windows = {model: _Window(limit) for model, limit in (limits or {}).items()}
 
     async def generate(self, request: LLMRequest) -> LLMResponse:
         from google.genai import errors, types  # noqa: PLC0415
@@ -68,11 +110,18 @@ class GeminiLLM:
             temperature=request.temperature,
             max_output_tokens=request.max_output_tokens,
             response_mime_type="application/json",
-            response_schema=request.schema,
-            thinking_config=types.ThinkingConfig(thinking_level=request.thinking_level),
+            response_json_schema=request.schema.model_json_schema(),
+            # Gemma models have no thinking budget; sending one is a 400.
+            thinking_config=None
+            if request.model.startswith("gemma")
+            else types.ThinkingConfig(thinking_level=request.thinking_level),
         )
+        window = self._windows.get(request.model)
+        est_tokens = (len(request.system) + len(request.prompt)) // CHARS_PER_TOKEN
         last: Exception | None = None
         for attempt in range(1, MAX_ATTEMPTS + 1):
+            if window is not None:
+                await window.acquire(est_tokens)
             t0 = time.perf_counter()
             try:
                 resp = await asyncio.wait_for(
@@ -100,11 +149,13 @@ class GeminiLLM:
                     else 0,
                 )
                 try:
-                    parsed = request.schema.model_validate_json(text)
+                    parsed = request.schema.model_validate_json(extract_json(text))
                 except ValidationError as exc:
-                    raise LLMError(
-                        f"{request.model}: reply does not match {request.schema.__name__}"
-                    ) from exc
+                    # Sampling noise (or a truncated reply) is worth one more try; a model that
+                    # keeps answering off-schema is an error, not a half-parsed answer.
+                    last = LLMError(f"{request.model}: reply does not match {request.schema.__name__}")
+                    last.__cause__ = exc
+                    continue
                 return LLMResponse(parsed=parsed, raw_text=text, usage=usage, latency_ms=latency)
             await asyncio.sleep(min(30.0, 2.0**attempt))
         raise LLMError(f"{request.model}: gave up after {MAX_ATTEMPTS} attempts: {last}")

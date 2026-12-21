@@ -15,7 +15,7 @@ from ragintel.config import (
     load_retrieval,
 )
 from ragintel.generation.answerer import Answerer, AnswererConfig
-from ragintel.generation.llm import LLM, FakeLLM, GeminiLLM
+from ragintel.generation.llm import LLM, FakeLLM, GeminiLLM, RateLimit
 from ragintel.index.embedder import CachedEmbedder, Embedder, FastEmbedEmbedder
 from ragintel.index.store import IndexStore
 from ragintel.retrieval.pipeline import Mode, RetrievalConfig, Retriever
@@ -74,8 +74,9 @@ class Container:
     def llm(self) -> LLM:
         if self.settings.llm_provider is LLMProvider.FAKE:
             return FakeLLM()
+        limits = {m: RateLimit(rpm=r.rpm, tpm=r.tpm) for m, r in self.models.llm.rate_limits.items()}
         if (key := self.settings.gemini_api_key) is not None:
-            return GeminiLLM(key.get_secret_value())
+            return GeminiLLM(key.get_secret_value(), limits=limits)
         if (key := self.settings.vertex_api_key) is not None:
             return GeminiLLM(key.get_secret_value(), vertexai=True)
         raise RuntimeError(

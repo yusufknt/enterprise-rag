@@ -46,7 +46,7 @@ EVAL_USER: Final = Principal(
     user_id="eval", groups=frozenset({"engineering", "network", "security", "compliance"})
 )
 ALT_RERANKER: Final = "Xenova/ms-marco-MiniLM-L-6-v2"
-MAX_JUDGE_FAILURE_RATE: Final = 0.02
+MAX_JUDGE_FAILURE_RATE: Final = 0.005
 
 
 def _paths(s: Settings) -> dict[str, Path]:

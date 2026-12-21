@@ -60,9 +60,15 @@ class LLMRole(_Frozen):
     thinking_level: str = "low"
 
 
+class RateLimitSpec(_Frozen):
+    rpm: int = Field(gt=0)
+    tpm: int = Field(gt=0)
+
+
 class LLMRoles(_Frozen):
     generator: LLMRole
     judge: LLMRole
+    rate_limits: dict[str, RateLimitSpec] = Field(default_factory=dict)
 
 
 class ModelsConfig(_Frozen):

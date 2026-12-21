@@ -23,7 +23,9 @@ from ragintel.generation.llm import LLM, LLMError, LLMRequest
 from ragintel.index.store import IndexStore
 
 POOL_DEPTH: Final = 10
-JUDGE_BATCH: Final = 6
+# Pools hold at most 31 passages besides the source chunk, so one call grades a whole pool: 509 calls
+# instead of ~2,000, which fits a free-tier daily quota. Passages keep their pooled (rank) order.
+JUDGE_BATCH: Final = 32
 CONCURRENCY: Final = 16
 CONSTRUCTION: Final = "construction"
 
