@@ -88,9 +88,20 @@ def test_property_token_budget_and_no_lost_words(parts: list[tuple[str, str]]) -
     chunks = StructureChunker(CFG).chunk(doc(blocks))
     assert all(c.n_tokens <= CFG.max_tokens for c in chunks)
     chunk_words = {w for c in chunks for w in c.text.split()}
+    stream = "".join("".join(c.text.split()) for c in chunks)
     for b in blocks:
         for w in b.text.split():
-            assert w in chunk_words or any(w in cw for cw in chunk_words)
+            if count_tokens(w) > CFG.max_tokens:
+                assert w in stream  # an over-long run is cut across chunks, but no character is lost
+            else:
+                assert w in chunk_words or any(w in cw for cw in chunk_words)
+
+
+def test_overlong_word_is_cut_to_the_budget() -> None:
+    word = "-" * 200 + "x" * 5
+    chunks = StructureChunker(CFG).chunk(doc([Block(text=word, heading_path=("A",))]))
+    assert all(c.n_tokens <= CFG.max_tokens for c in chunks)
+    assert "".join("".join(c.text.split()) for c in chunks) == word
     assert [c.ordinal for c in chunks] == list(range(len(chunks)))
 
 

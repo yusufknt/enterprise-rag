@@ -61,8 +61,19 @@ class _Draft:
         return "\n\n".join(self.parts)
 
 
+def _split_word(word: str, max_tokens: int) -> list[str]:
+    """Cut a whitespace-free run (a long URL, a rule of dashes) at token boundaries, losing no characters."""
+    starts = [m.start() for m in TOKEN_RE.finditer(word)]
+    cuts = [*starts[max_tokens::max_tokens], len(word)]
+    return [word[a:b] for a, b in zip([0, *cuts[:-1]], cuts, strict=True)]
+
+
 def _hard_split(text: str, max_tokens: int) -> list[str]:
-    words = WORD_RE.findall(text)
+    words = [
+        piece
+        for w in WORD_RE.findall(text)
+        for piece in ([w] if count_tokens(w) <= max_tokens else _split_word(w, max_tokens))
+    ]
     out: list[str] = []
     cur: list[str] = []
     cur_tokens = 0
