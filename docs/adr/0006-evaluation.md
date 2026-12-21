@@ -15,7 +15,8 @@
 - **Dev/test split** (30/70, stratified by source and answerability). Thresholds (abstention gate) and model
   choices (reranker) are made on dev; test is reported.
 - **Statistics**: 95% bootstrap CIs; paired randomization tests between systems on the same questions.
-- **Judge ≠ generator**: answers come from `gemini-3.5-flash-lite`, grades from `gemini-3.8-flash`.
+- **Judge ≠ generator**: answers come from `gemini-3.5-flash-lite`, grades from `gemini-3.1-flash-lite`;
+  questions were drafted and critic-checked by `gemini-3.8-flash`.
 - **Chunking ablation** uses an index-independent metric (does a retrieved chunk contain the evidence span?)
   because chunk ids differ between indexes.
 - Every LLM call made while building or judging the benchmark is cached on disk, so re-running the numbers
