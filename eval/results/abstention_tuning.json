@@ -1,0 +1,1017 @@
+{
+ "split": "dev",
+ "chosen": {
+  "threshold": 4.1,
+  "false_abstain": 0.04878048780487805,
+  "unanswerable_caught": 0.8571428571428571
+ },
+ "sweep": [
+  {
+   "threshold": -12.0,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -11.9,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -11.8,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -11.7,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -11.6,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -11.5,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -11.4,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -11.3,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -11.2,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -11.1,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -11.0,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -10.9,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -10.8,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -10.7,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -10.6,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -10.5,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -10.4,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -10.3,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -10.2,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -10.1,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -10.0,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -9.9,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -9.8,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -9.7,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -9.6,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -9.5,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -9.4,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -9.3,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -9.2,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -9.1,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -9.0,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -8.9,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -8.8,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -8.7,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -8.6,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -8.5,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -8.4,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -8.3,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -8.2,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -8.1,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -8.0,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -7.9,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -7.8,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -7.7,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -7.6,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -7.5,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -7.4,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -7.3,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -7.2,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -7.1,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -7.0,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -6.9,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -6.8,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -6.7,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -6.6,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -6.5,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -6.4,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -6.3,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -6.2,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -6.1,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -6.0,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -5.9,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -5.8,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -5.7,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -5.6,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -5.5,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -5.4,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -5.3,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -5.2,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -5.1,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -5.0,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -4.9,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -4.8,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -4.7,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -4.6,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -4.5,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -4.4,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -4.3,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -4.2,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -4.1,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -4.0,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -3.9,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -3.8,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -3.7,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -3.6,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -3.5,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -3.4,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -3.3,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -3.2,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -3.1,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -3.0,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -2.9,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -2.8,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -2.7,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -2.6,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -2.5,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.0
+  },
+  {
+   "threshold": -2.4,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.03571428571428571
+  },
+  {
+   "threshold": -2.3,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.03571428571428571
+  },
+  {
+   "threshold": -2.2,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.03571428571428571
+  },
+  {
+   "threshold": -2.1,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.03571428571428571
+  },
+  {
+   "threshold": -2.0,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.03571428571428571
+  },
+  {
+   "threshold": -1.9,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.03571428571428571
+  },
+  {
+   "threshold": -1.8,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.03571428571428571
+  },
+  {
+   "threshold": -1.7,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.03571428571428571
+  },
+  {
+   "threshold": -1.6,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.03571428571428571
+  },
+  {
+   "threshold": -1.5,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.03571428571428571
+  },
+  {
+   "threshold": -1.4,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.03571428571428571
+  },
+  {
+   "threshold": -1.3,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.03571428571428571
+  },
+  {
+   "threshold": -1.2,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.07142857142857142
+  },
+  {
+   "threshold": -1.1,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.07142857142857142
+  },
+  {
+   "threshold": -1.0,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.07142857142857142
+  },
+  {
+   "threshold": -0.9,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.07142857142857142
+  },
+  {
+   "threshold": -0.8,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.10714285714285714
+  },
+  {
+   "threshold": -0.7,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.14285714285714285
+  },
+  {
+   "threshold": -0.6,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.21428571428571427
+  },
+  {
+   "threshold": -0.5,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.21428571428571427
+  },
+  {
+   "threshold": -0.4,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.25
+  },
+  {
+   "threshold": -0.3,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.25
+  },
+  {
+   "threshold": -0.2,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.2857142857142857
+  },
+  {
+   "threshold": -0.1,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.32142857142857145
+  },
+  {
+   "threshold": 0.0,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.32142857142857145
+  },
+  {
+   "threshold": 0.1,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.32142857142857145
+  },
+  {
+   "threshold": 0.2,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.32142857142857145
+  },
+  {
+   "threshold": 0.3,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.35714285714285715
+  },
+  {
+   "threshold": 0.4,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.39285714285714285
+  },
+  {
+   "threshold": 0.5,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.39285714285714285
+  },
+  {
+   "threshold": 0.6,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.42857142857142855
+  },
+  {
+   "threshold": 0.7,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.42857142857142855
+  },
+  {
+   "threshold": 0.8,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.5
+  },
+  {
+   "threshold": 0.9,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.5
+  },
+  {
+   "threshold": 1.0,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.5
+  },
+  {
+   "threshold": 1.1,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.5
+  },
+  {
+   "threshold": 1.2,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.5
+  },
+  {
+   "threshold": 1.3,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.5
+  },
+  {
+   "threshold": 1.4,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.5
+  },
+  {
+   "threshold": 1.5,
+   "false_abstain": 0.0,
+   "unanswerable_caught": 0.5
+  },
+  {
+   "threshold": 1.6,
+   "false_abstain": 0.008130081300813009,
+   "unanswerable_caught": 0.5714285714285714
+  },
+  {
+   "threshold": 1.7,
+   "false_abstain": 0.008130081300813009,
+   "unanswerable_caught": 0.5714285714285714
+  },
+  {
+   "threshold": 1.8,
+   "false_abstain": 0.008130081300813009,
+   "unanswerable_caught": 0.6071428571428571
+  },
+  {
+   "threshold": 1.9,
+   "false_abstain": 0.016260162601626018,
+   "unanswerable_caught": 0.6071428571428571
+  },
+  {
+   "threshold": 2.0,
+   "false_abstain": 0.016260162601626018,
+   "unanswerable_caught": 0.6071428571428571
+  },
+  {
+   "threshold": 2.1,
+   "false_abstain": 0.016260162601626018,
+   "unanswerable_caught": 0.6071428571428571
+  },
+  {
+   "threshold": 2.2,
+   "false_abstain": 0.016260162601626018,
+   "unanswerable_caught": 0.6071428571428571
+  },
+  {
+   "threshold": 2.3,
+   "false_abstain": 0.016260162601626018,
+   "unanswerable_caught": 0.6428571428571429
+  },
+  {
+   "threshold": 2.4,
+   "false_abstain": 0.016260162601626018,
+   "unanswerable_caught": 0.6428571428571429
+  },
+  {
+   "threshold": 2.5,
+   "false_abstain": 0.016260162601626018,
+   "unanswerable_caught": 0.6428571428571429
+  },
+  {
+   "threshold": 2.6,
+   "false_abstain": 0.024390243902439025,
+   "unanswerable_caught": 0.6428571428571429
+  },
+  {
+   "threshold": 2.7,
+   "false_abstain": 0.024390243902439025,
+   "unanswerable_caught": 0.6428571428571429
+  },
+  {
+   "threshold": 2.8,
+   "false_abstain": 0.024390243902439025,
+   "unanswerable_caught": 0.6785714285714286
+  },
+  {
+   "threshold": 2.9,
+   "false_abstain": 0.024390243902439025,
+   "unanswerable_caught": 0.7142857142857143
+  },
+  {
+   "threshold": 3.0,
+   "false_abstain": 0.024390243902439025,
+   "unanswerable_caught": 0.7142857142857143
+  },
+  {
+   "threshold": 3.1,
+   "false_abstain": 0.024390243902439025,
+   "unanswerable_caught": 0.75
+  },
+  {
+   "threshold": 3.2,
+   "false_abstain": 0.024390243902439025,
+   "unanswerable_caught": 0.7857142857142857
+  },
+  {
+   "threshold": 3.3,
+   "false_abstain": 0.024390243902439025,
+   "unanswerable_caught": 0.7857142857142857
+  },
+  {
+   "threshold": 3.4,
+   "false_abstain": 0.032520325203252036,
+   "unanswerable_caught": 0.7857142857142857
+  },
+  {
+   "threshold": 3.5,
+   "false_abstain": 0.032520325203252036,
+   "unanswerable_caught": 0.8214285714285714
+  },
+  {
+   "threshold": 3.6,
+   "false_abstain": 0.032520325203252036,
+   "unanswerable_caught": 0.8214285714285714
+  },
+  {
+   "threshold": 3.7,
+   "false_abstain": 0.032520325203252036,
+   "unanswerable_caught": 0.8214285714285714
+  },
+  {
+   "threshold": 3.8,
+   "false_abstain": 0.032520325203252036,
+   "unanswerable_caught": 0.8214285714285714
+  },
+  {
+   "threshold": 3.9,
+   "false_abstain": 0.032520325203252036,
+   "unanswerable_caught": 0.8214285714285714
+  },
+  {
+   "threshold": 4.0,
+   "false_abstain": 0.032520325203252036,
+   "unanswerable_caught": 0.8214285714285714
+  },
+  {
+   "threshold": 4.1,
+   "false_abstain": 0.04878048780487805,
+   "unanswerable_caught": 0.8571428571428571
+  },
+  {
+   "threshold": 4.2,
+   "false_abstain": 0.056910569105691054,
+   "unanswerable_caught": 0.8571428571428571
+  },
+  {
+   "threshold": 4.3,
+   "false_abstain": 0.06504065040650407,
+   "unanswerable_caught": 0.8928571428571429
+  },
+  {
+   "threshold": 4.4,
+   "false_abstain": 0.07317073170731707,
+   "unanswerable_caught": 0.8928571428571429
+  },
+  {
+   "threshold": 4.5,
+   "false_abstain": 0.07317073170731707,
+   "unanswerable_caught": 0.9285714285714286
+  },
+  {
+   "threshold": 4.6,
+   "false_abstain": 0.0975609756097561,
+   "unanswerable_caught": 0.9642857142857143
+  },
+  {
+   "threshold": 4.7,
+   "false_abstain": 0.10569105691056911,
+   "unanswerable_caught": 0.9642857142857143
+  },
+  {
+   "threshold": 4.8,
+   "false_abstain": 0.13008130081300814,
+   "unanswerable_caught": 0.9642857142857143
+  },
+  {
+   "threshold": 4.9,
+   "false_abstain": 0.13008130081300814,
+   "unanswerable_caught": 0.9642857142857143
+  },
+  {
+   "threshold": 5.0,
+   "false_abstain": 0.16260162601626016,
+   "unanswerable_caught": 0.9642857142857143
+  },
+  {
+   "threshold": 5.1,
+   "false_abstain": 0.17073170731707318,
+   "unanswerable_caught": 0.9642857142857143
+  },
+  {
+   "threshold": 5.2,
+   "false_abstain": 0.2032520325203252,
+   "unanswerable_caught": 0.9642857142857143
+  },
+  {
+   "threshold": 5.3,
+   "false_abstain": 0.22764227642276422,
+   "unanswerable_caught": 0.9642857142857143
+  },
+  {
+   "threshold": 5.4,
+   "false_abstain": 0.24390243902439024,
+   "unanswerable_caught": 0.9642857142857143
+  },
+  {
+   "threshold": 5.5,
+   "false_abstain": 0.2682926829268293,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 5.6,
+   "false_abstain": 0.3008130081300813,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 5.7,
+   "false_abstain": 0.3170731707317073,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 5.8,
+   "false_abstain": 0.34959349593495936,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 5.9,
+   "false_abstain": 0.35772357723577236,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 6.0,
+   "false_abstain": 0.3983739837398374,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 6.1,
+   "false_abstain": 0.4065040650406504,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 6.2,
+   "false_abstain": 0.43089430894308944,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 6.3,
+   "false_abstain": 0.44715447154471544,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 6.4,
+   "false_abstain": 0.4715447154471545,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 6.5,
+   "false_abstain": 0.4959349593495935,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 6.6,
+   "false_abstain": 0.5040650406504065,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 6.7,
+   "false_abstain": 0.5121951219512195,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 6.8,
+   "false_abstain": 0.5447154471544715,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 6.9,
+   "false_abstain": 0.5772357723577236,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 7.0,
+   "false_abstain": 0.6178861788617886,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 7.1,
+   "false_abstain": 0.6504065040650406,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 7.2,
+   "false_abstain": 0.6910569105691057,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 7.3,
+   "false_abstain": 0.6991869918699187,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 7.4,
+   "false_abstain": 0.7560975609756098,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 7.5,
+   "false_abstain": 0.7967479674796748,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 7.6,
+   "false_abstain": 0.8292682926829268,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 7.7,
+   "false_abstain": 0.8455284552845529,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 7.8,
+   "false_abstain": 0.8699186991869918,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 7.9,
+   "false_abstain": 0.8943089430894309,
+   "unanswerable_caught": 1.0
+  },
+  {
+   "threshold": 8.0,
+   "false_abstain": 0.9105691056910569,
+   "unanswerable_caught": 1.0
+  }
+ ],
+ "n_answerable": 123,
+ "n_unanswerable": 28
+}

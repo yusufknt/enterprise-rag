@@ -9,5 +9,6 @@ __pycache__/
 .env
 .DS_Store
 # Downloaded corpus, indexes and caches are reproducible from config/corpus.yaml (see README).
-data/
-eval/runs/draft/
+/data/
+# Retrieval runs are rebuilt from the index without any LLM call (`ragintel eval runs`).
+eval/runs/

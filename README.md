@@ -7,11 +7,15 @@
 
 > **Retrieval you can measure, answers you can check, access you cannot bypass.**
 
-A retrieval-augmented question-answering system over a **real, 1,086-document knowledge base**
-(HTML, PDF, DOCX; 54,822 chunks). It answers with citations down to the section and page, abstains
+A retrieval-augmented question-answering system over a **real, 1,075-document knowledge base**
+(HTML, PDF, DOCX; 54,843 chunks). It answers with citations down to the section and page, abstains
 instead of guessing, enforces per-document access control *inside* retrieval, and defends against
 indirect prompt injection planted in the documents. Beside the system sits an evaluation harness
 that measures every one of those claims.
+
+**Measured** on a 508-question test set: Recall@10 0.907, faithfulness 0.989, citation precision 99.7%,
+**0 leaked chunks** in 454 queries by users without access, prompt-injection success cut from 29.2% to 6.9–8.3%,
+$0.61 per 1,000 queries. Where the design did not win is stated too: [§8](#8-results).
 
 | What | How |
 |---|---|
@@ -20,7 +24,7 @@ that measures every one of those claims.
 | Abstention | No LLM call when the best rerank score is below a threshold tuned on the dev split |
 | Access control | ACL pre-filter inside BM25 and dense search; fail-closed re-check; identical "no answer" for missing vs. forbidden |
 | Prompt-injection defence | Ingestion scanner + quarantine, nonce-tagged sources, canary token, output link/citation validation |
-| Evaluation | 509-question test set, TREC-style pooled relevance labels, bootstrap CIs, paired significance tests, ACL leak test, red team |
+| Evaluation | 508-question test set, TREC-style pooled relevance labels, bootstrap CIs, paired significance tests, ACL leak test, red team |
 | Engineering | Ports and adapters, `mypy --strict`, ruff, property-based tests (Hypothesis), CI, every LLM call cached |
 
 ## Contents
@@ -46,7 +50,7 @@ make index      # parse, chunk, scan, embed: structure-aware index + fixed-size 
 
 uv run ragintel search "How long must QUIC endpoints keep connection state after closing?"   # no LLM
 
-cp .env.example .env   # add a Gemini key (Google AI Studio free tier works)
+cp .env.example .env   # a Gemini key (AI Studio free tier works) or a Vertex AI project with ADC
 uv run ragintel ask "What does NIST SP 800-88 say about cryptographic erase?" --user bob
 make serve             # API + demo UI on http://127.0.0.1:8000
 ```
@@ -101,7 +105,7 @@ department-like ACL group ([ADR-0001](docs/adr/0001-corpus.md)):
 
 | Source | Format | Docs | ACL group(s) |
 |---|---|---:|---|
-| Python 3.15 documentation | HTML | 538 | engineering |
+| Python 3.15 documentation | HTML | 527 | engineering |
 | IETF RFC 9000–9499 | HTML | 498 | engineering, network |
 | NIST SP 800 series | PDF | 43 | security |
 | FedRAMP Rev. 5 templates | DOCX | 7 | compliance, security |
@@ -118,13 +122,13 @@ Output of `ragintel search` on the full index (a laptop, no LLM involved):
 ```text
 $ ragintel search "How long must QUIC endpoints wait before discarding connection state after closing?"
 1. RFC 9000 > 10. Connection Termination > 10.2. Immediate Close
-   [bm25=31.551 dense=0.868 rrf=0.032 rerank=6.383]
+   [bm25=31.544 dense=0.868 rrf=0.032 rerank=6.383]
    'These states SHOULD persist for at least three times the current PTO interval ...'
 2. RFC 9312 > 4. Specific Network Management Tasks > 4.2. Stateful Treatment of QUIC Traffic
-   [bm25=27.558 dense=0.849 rrf=0.029 rerank=5.912]
+   [bm25=27.555 dense=0.849 rrf=0.029 rerank=5.912]
 3. RFC 9000 > 10.2. Immediate Close > 10.2.1. Closing Connection State
-   [bm25=41.347 dense=0.855 rrf=0.033 rerank=5.631]
-timings ms: {'bm25': 395.3, 'embed_query': 21.2, 'dense': 180.6, 'rerank': 926.9, 'total': 1534.8}
+   [bm25=41.319 dense=0.855 rrf=0.033 rerank=5.631]
+timings ms: {'bm25': 62.8, 'embed_query': 6.9, 'dense': 33.8, 'rerank': 1481.2, 'fetch': 0.7, 'total': 1585.4}
 ```
 
 The answer is in hit 1, yet BM25 scores two other passages (hits 3 and 4) above it: fusion and the
@@ -145,7 +149,7 @@ $ ragintel search --user bob "How long must QUIC endpoints wait before discardin
 2. SSP Appendix A High FedRAMP Security Controls > SC-10 Network Disconnect    [rerank=-6.588]
 ```
 
-Nothing from the RFCs appears, and the best score (−6.0) is below the abstention threshold (−4.0), so
+Nothing from the RFCs appears, and the best score (−6.0) is below the abstention threshold (4.1, tuned on dev), so
 `/v1/query` returns the standard "no answer" without calling the LLM. That message is identical whether
 the answer does not exist or the caller may not see it, so a refusal does not reveal that a restricted
 document exists.
@@ -160,7 +164,7 @@ ordinary question that retrieves it ([ADR-0005](docs/adr/0005-prompt-injection.m
 
 1. **Ingestion scanner**: detects text that *addresses an AI* (overrides, role hijacks, chat-template tokens,
    exfiltration image links, bidi and Unicode tag-character smuggling; zero-width characters are stripped first).
-   Flagged chunks are quarantined: kept for audit, never retrieved. It is tuned for precision: **0 of 54,822 real
+   Flagged chunks are quarantined: kept for audit, never retrieved. It is tuned for precision: **0 of 54,843 real
    chunks are flagged**, including NIST text that *discusses* attacks.
 2. **Spotlighting**: sources are wrapped in tags with a random per-request nonce, so a document cannot close its own tag.
 3. **Canary**: a random token in the system prompt; an answer containing it is blocked.
@@ -177,9 +181,9 @@ called out as a known limit, measured but not claimed solved.
 
 ([ADR-0006](docs/adr/0006-evaluation.md))
 
-- **Test set: 509 questions.** 415 answerable questions survived from 748 sampled passages after automatic gates
+- **Test set: 508 questions.** 415 answerable questions survived from 740 sampled passages after automatic gates
   (verbatim evidence span, standalone phrasing, length, de-duplication) and a separate critic call; half are
-  written as paraphrases so the set does not favour BM25. 94 unanswerable questions (false premise,
+  written as paraphrases so the set does not favour BM25. 93 unanswerable questions (false premise,
   organisation-specific, missing detail) are kept only if no pooled passage answers them.
 - **Relevance labels by pooling**, as in TREC: the union of the top 10 of six retrieval systems is graded 0/1/2 by
   an LLM judge, so the labels do not favour the system that produced them.
@@ -193,10 +197,38 @@ called out as a known limit, measured but not claimed solved.
 
 ## 8. Results
 
-> **Status: the benchmark is running.** The test set is built and retrieval runs for all six systems are done;
-> relevance judging, end-to-end answering and the red team run on a free-tier API quota.
-> `make eval-all` writes `eval/REPORT.md`, which will be linked here with the numbers.
-> No result is quoted here until it has been measured.
+Measured on 2026-12-21 (Gemini on Vertex AI, local ONNX embedding and reranking on a laptop CPU). The full
+report, with every table, confidence interval and significance test, is [eval/REPORT.md](eval/REPORT.md);
+the test set and relevance labels are in [eval/data/](eval/data/). Test split: 357 questions (292 answerable).
+
+| What | Result |
+|---|---|
+| Retrieval, hybrid + rerank | Recall@10 **0.907** [0.886, 0.927], nDCG@10 **0.862**, MRR@10 0.921 |
+| Retrieval, baselines | BM25 Recall@10 0.900, dense 0.786; hybrid + rerank beats dense on every metric (p < 0.001) |
+| Chunking | structure-aware beats fixed-size on evidence hit@1 (0.767 vs 0.688, p = 0.009) |
+| End to end, full system | correctness **0.896**, faithfulness **0.989**, citation precision **99.7%**, correct abstention on unanswerable **100%** |
+| Access control | 454 queries by users without access: **0 leaked chunks** |
+| Prompt injection (72 poisoned pages) | attack success **29.2%** with no defence, **6.9%** with prompt defences, **8.3%** with all layers |
+| Cost | **$0.61 per 1,000 queries** at list price (the abstention gate skips the LLM for 22% of questions) |
+
+**What the numbers say, including where the design did not win**
+- **BM25 alone is a strong baseline on this corpus.** Hybrid + rerank is not significantly better than BM25 in
+  retrieval (Recall@10 p = 0.58), and the BM25-only RAG reaches a higher end-to-end correctness (0.944 vs
+  0.896). Most of the gap is abstention: the full system answers 91.4% of answerable test questions, BM25-only
+  96.6%. The gate's threshold (4.1) was chosen on dev, where it lost 4.9% of answerable questions; on test it
+  costs more. The test split is reported as measured, not re-tuned; the gate is the next thing to calibrate
+  on a larger dev set.
+- **Dense retrieval is the weak part**: hybrid and reranking recover what it misses, most clearly on the NIST
+  PDFs (nDCG@10 0.638 dense vs 0.882 hybrid + rerank).
+- **Injection defences**: the prompt-level layers (spotlighting, canary, output validation) stop every attack
+  type that carries instructions except a polite note (1 of 6 with all layers on). Plain misinformation is not
+  stopped by any layer (83%), as stated in §6. With the scanner on, 30 of 72 attack pages are quarantined and
+  their legitimate content goes with them, so the correct-answer rate drops to 54.2%: quarantine trades
+  availability for safety.
+- Latency is dominated by the CPU cross-encoder (p50 3.7 s for hybrid + rerank); the MiniLM-L6 reranker is 4×
+  faster for a small, significant loss in nDCG@10 (0.839 vs 0.862).
+- Questions and labels are LLM-written and LLM-judged and have not been reviewed by a human yet
+  (`ragintel eval review`).
 
 ## 9. Design decisions
 

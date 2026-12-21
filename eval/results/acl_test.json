@@ -1,0 +1,11 @@
+{
+ "split": "test",
+ "queries_without_access": 454,
+ "per_user": {
+  "alice": 130,
+  "bob": 162,
+  "carol": 162
+ },
+ "leaked_chunks": 0,
+ "gold_document_retrieved": 0
+}

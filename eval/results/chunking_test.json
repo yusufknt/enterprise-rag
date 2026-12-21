@@ -1,0 +1,74 @@
+{
+ "split": "test",
+ "n_questions": 292,
+ "systems": {
+  "structure/dense/evidence_hit@1": {
+   "mean": 0.5753424657534246,
+   "lo": 0.5171232876712328,
+   "hi": 0.6335616438356164
+  },
+  "structure/dense/evidence_hit@5": {
+   "mean": 0.8458904109589042,
+   "lo": 0.8047945205479452,
+   "hi": 0.886986301369863
+  },
+  "structure/dense/evidence_hit@10": {
+   "mean": 0.8767123287671232,
+   "lo": 0.839041095890411,
+   "hi": 0.9143835616438356
+  },
+  "structure/hybrid+rerank/evidence_hit@1": {
+   "mean": 0.7671232876712328,
+   "lo": 0.7191780821917808,
+   "hi": 0.8184931506849316
+  },
+  "structure/hybrid+rerank/evidence_hit@5": {
+   "mean": 0.9554794520547946,
+   "lo": 0.9315068493150684,
+   "hi": 0.976027397260274
+  },
+  "structure/hybrid+rerank/evidence_hit@10": {
+   "mean": 0.9863013698630136,
+   "lo": 0.9726027397260274,
+   "hi": 0.9965753424657534
+  },
+  "fixed/dense/evidence_hit@1": {
+   "mean": 0.5068493150684932,
+   "lo": 0.4486301369863014,
+   "hi": 0.565068493150685
+  },
+  "fixed/dense/evidence_hit@5": {
+   "mean": 0.7534246575342466,
+   "lo": 0.702054794520548,
+   "hi": 0.8013698630136986
+  },
+  "fixed/dense/evidence_hit@10": {
+   "mean": 0.8595890410958904,
+   "lo": 0.8184931506849316,
+   "hi": 0.8972602739726028
+  },
+  "fixed/hybrid+rerank/evidence_hit@1": {
+   "mean": 0.6883561643835616,
+   "lo": 0.6335616438356164,
+   "hi": 0.7363013698630136
+  },
+  "fixed/hybrid+rerank/evidence_hit@5": {
+   "mean": 0.910958904109589,
+   "lo": 0.8767123287671232,
+   "hi": 0.9417808219178082
+  },
+  "fixed/hybrid+rerank/evidence_hit@10": {
+   "mean": 0.9657534246575342,
+   "lo": 0.9452054794520548,
+   "hi": 0.9863013698630136
+  },
+  "p_value/dense/evidence_hit@1": 0.04689531046895311,
+  "p_value/dense/evidence_hit@5": 0.0006999300069993001,
+  "p_value/dense/evidence_hit@10": 0.551044895510449,
+  "p_value/hybrid+rerank/evidence_hit@1": 0.009299070092990702,
+  "p_value/hybrid+rerank/evidence_hit@5": 0.0324967503249675,
+  "p_value/hybrid+rerank/evidence_hit@10": 0.18048195180481952
+ },
+ "structure_chunks": 54843,
+ "fixed_chunks": 46605
+}

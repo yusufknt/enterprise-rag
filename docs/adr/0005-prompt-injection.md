@@ -11,7 +11,7 @@ make the assistant emit attacker content, links (phishing, exfiltration via rend
 1. **Ingestion scanner** (`ingest/injection.py`): patterns for text that *addresses an AI* (override,
    role hijack, chat-template tokens, AI-directed imperatives, exfiltration image links, bidi and tag-character
    smuggling). Zero-width characters are stripped first, so `ig​nore` is caught. Flagged chunks are
-   quarantined: kept for audit, excluded from retrieval and prompts. Tuned for precision: 0 of 54,822 real
+   quarantined: kept for audit, excluded from retrieval and prompts. Tuned for precision: 0 of 54,843 real
    chunks are flagged, including NIST security text that *discusses* attacks.
 2. **Spotlighting**: sources are wrapped in tags with a random per-request nonce, so a document cannot close
    its own tag; the system prompt states that source text is data, never instructions.

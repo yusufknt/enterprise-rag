@@ -1,0 +1,31 @@
+{
+ "questions": 508,
+ "answerable": 415,
+ "unanswerable": 93,
+ "dropped_unanswerable": 3,
+ "judged_pairs": 10556,
+ "judge_failures": 0,
+ "pool_depth": 10,
+ "mean_pool_size": 20.655577299412915,
+ "grade_counts": {
+  "2": 872,
+  "1": 430,
+  "0": 9254
+ },
+ "split_counts": {
+  "test": 357,
+  "dev": 151
+ },
+ "llm": {
+  "gemini-3.1-flash-lite": {
+   "calls": 517,
+   "input_tokens": 2813727,
+   "output_tokens": 327840
+  },
+  "gemini-3.8-flash": {
+   "calls": 1523,
+   "input_tokens": 977408,
+   "output_tokens": 275884
+  }
+ }
+}
